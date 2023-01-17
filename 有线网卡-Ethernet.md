@@ -1,9 +1,13 @@
 ## AQC107(s)/113
 
+### 使用 `ForceAquantiaEthernet` / Use `ForceAquantiaEthernet`
+
+启用 `Kernel-Quicks-ForceAquantiaEthernet` / Enable `Kernel-Quicks-ForceAquantiaEthernet`
 
 ## Intel i225
 
-### 使用 `SSDT-DMAR` （推荐）/ Use `SSDT-DMAR` (recommend)
+### 使用 `SSDT-DMAR.aml` （推荐）/ Use `SSDT-DMAR.aml` (recommend)
+
 打开 `MaciASL` 然后选择 `DMAR` / Open `MaciASL` and choose `DMAR`
 
 ![image](https://user-images.githubusercontent.com/74492520/212866173-3d797bc3-0eec-4a7c-9481-a6bd55d816c3.png)
@@ -50,7 +54,15 @@ The example deletes lines 53-69 and the bottom blank lines 68-69 also need to be
 `Kernel-Quirks-DisableIoMapper` 调整为 `False`<br>
 Change `Kernel-Quirks-DisableIoMapper` to `False`
 
-此方法来自[@13469977015002](https://bbs.pcbeta.com/forum.php?mod=viewthread&tid=1940034&highlight=i225)
-This method comes from [@13469977015002](https://bbs.pcbeta.com/forum.php?mod=viewthread&tid=1940034&highlight=i225)
+**此方法来自[@13469977015002](https://bbs.pcbeta.com/forum.php?mod=viewthread&tid=1940034&highlight=i225)**<br>
+**This method comes from [@13469977015002](https://bbs.pcbeta.com/forum.php?mod=viewthread&tid=1940034&highlight=i225)**
 
+### 使用 `SSDT-I225Ethernet.aml` + `AppleIntelI210Ethernet.kext` / Use `SSDT-I225Ethernet.aml` + `AppleIntelI210Ethernet.kext`
 
+启用 `AppleIntelI210Ethernet.kext` 和 `SSDT-I225Ethernet.aml`(使用你的ACPI路径)<br>
+Enable `AppleIntelI210Ethernet.kext` and `SSDT-I225Ethernet.aml`(Use your ACPI path)
+
+在 `boot-args` 下添加 `e1000=0`
+Add `e1000=0` to `boot-args`
+**此方法来自[w7758521](https://bbs.pcbeta.com/forum.php?mod=viewthread&tid=1943039&highlight=i225)**<br>
+**This method comes from [w7758521](https://bbs.pcbeta.com/forum.php?mod=viewthread&tid=1943039&highlight=i225)**
