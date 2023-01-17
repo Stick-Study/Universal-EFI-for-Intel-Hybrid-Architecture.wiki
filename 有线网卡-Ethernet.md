@@ -4,7 +4,7 @@
 
 启用 `Kernel-Quicks-ForceAquantiaEthernet` / Enable `Kernel-Quicks-ForceAquantiaEthernet`
 
-## Intel i225
+## Intel I225-V
 
 ### 使用 `SSDT-DMAR.aml` （推荐）/ Use `SSDT-DMAR.aml` (recommend)
 
