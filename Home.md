@@ -4,7 +4,7 @@ Welcome to the General-EFI-for-H610-B660-Z690-B760-Z790 wiki!
 
 * 有线网卡 / Ethernet
 
-> [AQC107(s)/113]()
+> [AQC107(s)/113](https://github.com/Fu-Yuxuan-hub/General-EFI-for-H610-B660-Z690-B760-Z790/wiki/%E6%9C%89%E7%BA%BF%E7%BD%91%E5%8D%A1-Ethernet#aqc107s113)
 
 > [Intel i225]()
 
