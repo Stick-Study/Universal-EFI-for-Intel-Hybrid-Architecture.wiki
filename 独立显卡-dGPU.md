@@ -32,7 +32,7 @@ Save as `ACPI Machine Language Binary` and move it into ACPI folder. Enable it i
     <dict>
         <key>Add</key>
         <dict>
-            <key>dGPU PciRoot Deivce</key>
+            <key>dGPU PciRoot path</key>
             <dict>
                 <key>@0,name</key>
                 <string>xxxx</string>
