@@ -23,3 +23,4 @@ Change the above three parts to `PCI0.PEG0.PEGP`
 Save as `ACPI Machine Language Binary` and move it into ACPI folder. Enable it in OC
 
 
+## AMD Radeon Framebuffer
