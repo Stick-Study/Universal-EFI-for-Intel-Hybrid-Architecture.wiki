@@ -13,4 +13,6 @@ Welcome to the General-EFI-for-H610-B660-Z690-B760-Z790 wiki!
 
 > [AMD Radeon RX 6x50 XT](https://github.com/Fu-Yuxuan-hub/General-EFI-for-H610-B660-Z690-B760-Z790/wiki/%E7%8B%AC%E7%AB%8B%E6%98%BE%E5%8D%A1-dGPU#amd-radeon-rx-6x50-xt) 
 
+> [AMD Radeon Framebuffer](https://github.com/Fu-Yuxuan-hub/General-EFI-for-H610-B660-Z690-B760-Z790/wiki/%E7%8B%AC%E7%AB%8B%E6%98%BE%E5%8D%A1-dGPU#amd-radeon-framebuffer)
+
 
