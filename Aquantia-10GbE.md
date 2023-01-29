@@ -7,7 +7,7 @@ Support：
 | AQC-107 | Yes | Yes | Yes |
 | AQC-113 | No | Yes | Yes |
 
-If you're running Monterey, Ventura or newer it is necessary to enable the six kernel patches that are included in config.plist files. It is also necessary to enable the kernel quirk _ForceAquantiaEthernet_.
+If you're running Monterey, Ventura or newer it is necessary to enable the kernel quirk _ForceAquantiaEthernet_. If it does not work, you shoule enable the six kernel patches that are included in config.plist files. 
 > If you have a Gigabyte GC-AQC113C add-in-card, it is necessary to enable the SSDT shown below and to modify the PCI path 
 
 NOTE:
