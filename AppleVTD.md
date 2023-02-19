@@ -93,4 +93,87 @@ After restarting, the final step is to check and verify the AppleVTD function, w
 
 Verify the AppleVTD property. The AppleVTD property is located under the *AppleACPIPlatformExpert* node.
 ![IOReg_AppleVTD](https://user-images.githubusercontent.com/74492520/219931829-cb2a3b1c-68c9-4d0e-810f-a13ff3e85f41.png)
+**NOTE**: 
+If it still does not work, you need to add [***SSDT-DMAC***]()
 
+## DMAC (Direct Memory Access Controller)
+
+If AppleVTD is still not present, adding a DMAC device via *SSDT-DMAC* might resolve this issue. It's supposed to be present so that macOS can access all memory regions in order for AppleVTD to work. However, AppleVTD works fine without injecting DMAC xin most cases, so it's not common.
+
+DMAC is present in the following SMBIOS variants:
+
+* iMac: 5,1 to 20,x
+* iMacPro1,1
+* MacBook: 1,1 to 9,1
+* MacBookAir: 1,1 to 9,1
+* MacBookPro: 1,1 to 16,1
+* MacMini: 1,1 to 8,1
+* MacPro: 1,1 to 7,1
+* Xserve: 1,3 to 3,1
+
+**SSDT-DMAC**:
+```
+//Add DMAC
+DefinitionBlock ("", "SSDT", 2, "OCLT", "DMAC", 0)
+{
+    External(_SB.PCI0.LPCB, DeviceObj)
+    Scope (_SB.PCI0.LPCB)
+    {
+        Device (DMAC)
+        {
+            Name (_HID, EisaId ("PNP0200"))
+            Name (_CRS, ResourceTemplate ()
+            {
+                IO (Decode16,
+                    0x0000,             // Range Minimum
+                    0x0000,             // Range Maximum
+                    0x01,               // Alignment
+                    0x20,               // Length
+                    )
+                IO (Decode16,
+                    0x0081,             // Range Minimum
+                    0x0081,             // Range Maximum
+                    0x01,               // Alignment
+                    0x11,               // Length
+                    )
+                IO (Decode16,
+                    0x0093,             // Range Minimum
+                    0x0093,             // Range Maximum
+                    0x01,               // Alignment
+                    0x0D,               // Length
+                    )
+                IO (Decode16,
+                    0x00C0,             // Range Minimum
+                    0x00C0,             // Range Maximum
+                    0x01,               // Alignment
+                    0x20,               // Length
+                    )
+                DMA (Compatibility, NotBusMaster, Transfer8_16, )
+                    {4}
+            })
+            Method (_STA, 0, NotSerialized)
+            {
+                If (_OSI ("Darwin"))
+                {
+                    Return (0x0F)
+                }
+                Else
+                {
+                    Return (Zero)
+                }
+            }
+        }
+    }
+}
+```
+**NOTE**: 
+In DSDT, search for: `PNP0200` or `DMAC`
+If missing, add this (export as .aml)<br>
+⚠️ When using this patch, ensure that the ACPI path of the LPC Bus (LPC or LPCB) used in the SSDT is consistent with the one used in your system's DSDT.
+
+### Verifying that the patch is working
+1. Incorporate SSDT-DMAC.aml in your EFI's ACPI folder and config.plist.
+2. Restart your system
+3. Open IOReg and search for DMAC
+4. If the Device is present, it should look like this. The array "IODeviceMemory" should contain further entries and data:
+![IOReg_DMAC](https://user-images.githubusercontent.com/74492520/219932813-1614e450-eb97-4b25-a28a-6f12ef33e1fe.png)
