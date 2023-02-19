@@ -1,6 +1,6 @@
 ## Overview
 
-From macOS Monterey, Apple's native hardware requires VT-d to provide a DMA remapping strategy. Aiming to enable Network Adapters.
+From macOS Monterey, Apple's native hardware requires VT-d to provide a DMA remapping strategy. Aiming to enable Network Adapters and Thunderbolt.
 
 ## Requirements
 
@@ -48,7 +48,7 @@ Such issues were seen on systems running Big Sur and later. To overcome this iss
 
 The very first step is to extract the native ACPI Tables. You can directly use MaciASL to extract the DMAR Table. Follow the steps below to extract the DMAR Table using MaciASL.
 
-1. Download MaciASL.
+1. Download [MaciASL](https://github.com/acidanthera/MaciASL).
 2. Extract the MaciASL and move it to the Applications folder.
 3. Open MaciASL
 4. Open the DMAR Table using File>New From ACPI option and then select the DMAR
@@ -89,7 +89,7 @@ After performing all the above steps, restart your system for the applied change
 
 After restarting, the final step is to check and verify the AppleVTD function, whether it is loading under macOS or not. Follow the steps below to verify AppleVTD.
 
-### 1. Download and open IOReg.
+### 1. Download and open [IOReg](https://github.com/utopia-team/IORegistryExplorer).
 
 Verify the AppleVTD property. The AppleVTD property is located under the *AppleACPIPlatformExpert* node.
 ![IOReg_AppleVTD](https://user-images.githubusercontent.com/74492520/219931829-cb2a3b1c-68c9-4d0e-810f-a13ff3e85f41.png)
