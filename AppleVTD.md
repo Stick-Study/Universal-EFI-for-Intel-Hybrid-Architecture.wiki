@@ -1,6 +1,7 @@
 ## Overview
 
-From macOS Monterey, Apple's native hardware requires VT-d to provide a DMA remapping strategy. Aiming to enable Network Adapters and Thunderbolt.
+From macOS Monterey, Apple's native hardware requires VT-d to provide a DMA remapping strategy. Aiming to enable Network Adapters and Thunderbolt. 
+> For example: *Aquantia 10GbE* and *Intel 2.5GbE* require this.
 
 ## Requirements
 
