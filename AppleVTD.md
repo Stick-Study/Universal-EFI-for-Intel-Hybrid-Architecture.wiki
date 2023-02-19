@@ -10,7 +10,7 @@ From macOS Monterey, Apple's native hardware requires VT-d to provide a DMA rema
 | Motherboard | VT-d supported motherboard |
 | CPU | Intel VT-d compatible CPU. Generally, from the year 2012 and later. |
 
-## Enable AppleVTD
+## Enabling AppleVTD
 
 ### STEP 1: Enable VT-d in BIOS/UEFI
 1. On your target machine, boot the system into BIOS.
