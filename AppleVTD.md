@@ -1,0 +1,92 @@
+## Overview
+
+From macOS Monterey, Apple's native hardware requires VT-d to provide a DMA remapping strategy. Aiming to enable Network Adapters.
+
+## Requirements
+
+| Device | |
+| -- | -- |
+| Motherboard | VT-d supported motherboard |
+| CPU | Intel VT-d compatible CPU. Generally, from the year 2012 and later. |
+
+### STEP 1: Enable VT-d in BIOS/UEFI
+1. On your target machine, boot the system into BIOS.
+2. Under BIOS, find Intel VT-d. On some machines, the name can be simply VT-d. On a few server motherboards, the option is hidden under Northbridge or Chipset Tab.
+3. Set VT-d to Enabled.
+4. Restart your system and boot into macOS.
+
+### STEP 2: Configure Quirks
+
+1. Mount your ESP
+2. Open your *config.plist* from the EFI/OC directory.
+3. Disable ***DisableIoMapper*** quirk in the Kernel section.
+4. Remove `dart=0` from boot-args key under the 7C436110-AB2A-4BBB-A880-FE41995C9F82 UUID list in NVRAM section of your config.plist.
+5. Save your *config.plist*
+
+### STEP 3: Restarting your System
+After performing all the above steps, restart your system for the applied changes to take effect. It is recommended to twice at least. You should have VT-d enabled now.
+
+**NOTE**: 
+If you do not see AppleVTD or have a network issue, you need to [fix your DMAR Table]().
+> From Intel 600 series motherboard, it found that there is no *Reserved Memory Region* in DMAR, only IOAPIC. 
+
+## Fixing DMAR Table
+On a few systems (typically Desktops with less than 64GB and Laptops with less than 16GB of memory), when you enable VT-d which is required for some major functioning of a few particular devices such as Antelope Audio Interface and other Thunderbolt capable Devices, and a few Ethernet Cards, the system starts acting weird and all of a sudden, the network devices no longer work including Ethernet and WiFi. When checking the Devices in System Preferences>Network, the network adapters are in a loop, infinite link-up and link-down but never connect. In addition, the WiFi can be disrupted if you enable additional devices in BIOS (such as IGPU).
+
+From OpenCore Documentation (DisableioMapper section)
+
+"Misconfigured IOMMU in the firmware may result in broken devices such as ethernet or Wi-Fi adapters. For instance, an ethernet adapter may cycle in link-up link-down state infinitely and a Wi-Fi adapter may fail to discover networks. Gigabyte is one of the most common OEMs with these issues."
+
+Such issues were seen on systems running Big Sur and later. To overcome this issue, a user @yosoyoco came up with a fix and the idea was to fix the DMAR Table by removing the reserved memory regions from the native OEM DMAR Table, and then further dropping the OEM DMAR Table, and using the fixed DMAR Table, with the removed reserved regions. Although, this fix is required for the systems (mostly consumer Desktops and a fewer Laptops) running Big Sur and Later, a few users have reported such issues on Catalina and prior too.
+
+## STEP
+
+### STEP 1: Extracting Native ACPI Tables
+
+The very first step is to extract the native ACPI Tables. You can directly use MaciASL to extract the DMAR Table. Follow the steps below to extract the DMAR Table using MaciASL.
+
+1. Download MaciASL.
+2. Extract the MaciASL and move it to the Applications folder.
+3. Open MaciASL
+4. Open the DMAR Table using File>New From ACPI option and then select the DMAR
+5. Go to File and then select Save As option.
+6. A dialogue box will appear asking for the location and the file format to save the file. Select the location of your choice and select ACPI Machine Language Binary in the File Format option.
+Screen Shot 2022-12-22 at 10.46.55 AM-min.png
+7. Click on Save.
+
+### STEP 2: Remove Reserved Memory Regions
+
+Once you have obtained the DMAR Table, the next step is to remove the Reserved Memory Regions. To remove the reserved memory regions, follow the steps below.
+
+1. Open the DMAR.aml file using MaciASL. 
+2. Find the Memory Regions and delete them. 
+3. Click on compile button and look for errors in the Compiler Summary. If there's an error, fix it and again click on Compile.
+4. Save the changes to the SSDT using File>Save option.
+
+### STEP 3: Installing the SSDT
+
+The next step is to install the fixed DMAR SSDT. Follow the steps below to install the SSDT.
+
+1. Mount your ESP
+2. Copy SSDT-DMAR.aml to EFI/OC/ACPI directory. You'll also need to add the ACPI entry for the same in ACPI>Add section of your config.plist.
+3. Save your config.plist
+
+### STEP 4: Dropping the Native DMAR Table
+
+The next step is to drop the native DMAR Table to prevent from loading and instead use the fixed version of the DMAR Table. Follow the steps below to drop the native DMAR Table.
+
+1. Open your config.plist using any editor from the EFI/OC directory.
+2. Add DMAR into the TableSignature key under ACPI>Delete section of your config.plist and also enable the entry.
+3. Save your config.plist
+
+### STEP 5: Restarting your System
+
+After performing all the above steps, restart your system for the applied changes to take effect. It is recommended to reset NVRAM twice at least. The network adapters should be stable now.
+
+## Verifying AppleVTD
+
+After restarting, the final step is to check and verify the AppleVTD function, whether it is loading under macOS or not. Follow the steps below to verify AppleVTD.
+
+### 1. Download and open IOReg.
+
+Verify the AppleVTD property. The AppleVTD property is located under the *AppleACPIPlatformExpert* node.
