@@ -1,6 +1,6 @@
 ## Overview
 
-From macOS Monterey, Apple's native hardware requires VT-d to provide a DMA remapping strategy. Aiming to enable Network Adapters and Thunderbolt. 
+From macOS Monterey[^1], Apple's native hardware requires VT-d to provide a DMA remapping strategy. Aiming to enable Network Adapters and Thunderbolt. 
 > For example: *Aquantia 10GbE* and *Intel 2.5GbE* require this.
 
 ## Requirements
@@ -179,3 +179,5 @@ If missing, add this (export as .aml)<br>
 3. Open IOReg and search for DMAC
 4. If the Device is present, it should look like this. The array "IODeviceMemory" should contain further entries and data:
 ![IOReg_DMAC](https://user-images.githubusercontent.com/74492520/219932813-1614e450-eb97-4b25-a28a-6f12ef33e1fe.png)
+
+[^1]: When it comes accurately, it should be macOS 12.3 Monterey
