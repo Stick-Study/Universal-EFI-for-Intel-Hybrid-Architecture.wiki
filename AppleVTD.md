@@ -166,8 +166,8 @@ DefinitionBlock ("", "SSDT", 2, "OCLT", "DMAC", 0)
     }
 }
 ```
-**NOTE**: 
-In DSDT, search for: `PNP0200` or `DMAC`
+**NOTE**:<br> 
+In DSDT, search for: `PNP0200` or `DMAC`<br>
 If missing, add this (export as .aml)<br>
 ⚠️ When using this patch, ensure that the ACPI path of the LPC Bus (LPC or LPCB) used in the SSDT is consistent with the one used in your system's DSDT.
 
