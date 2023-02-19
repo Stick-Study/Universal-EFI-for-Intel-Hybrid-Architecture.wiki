@@ -27,7 +27,7 @@ From macOS Monterey, Apple's native hardware requires VT-d to provide a DMA rema
 After performing all the above steps, restart your system for the applied changes to take effect. It is recommended to twice at least. You should have VT-d enabled now.
 
 **NOTE**: 
-If you do not see AppleVTD or have a network issue, you need to [fix your DMAR Table]().
+If you do not see AppleVTD or have a network issue, you need to [fix your DMAR Table](https://github.com/Fu-Yuxuan-hub/General-EFI-for-H610-B660-Z690-B760-Z790/wiki/AppleVTD#fixing-dmar-table).
 > From Intel 600 series motherboard, it found that there is no *Reserved Memory Region* in DMAR, only IOAPIC. 
 
 ## Fixing DMAR Table
