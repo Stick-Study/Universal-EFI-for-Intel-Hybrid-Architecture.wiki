@@ -10,7 +10,7 @@ From macOS Monterey, Apple's native hardware requires VT-d to provide a DMA rema
 | Motherboard | VT-d supported motherboard |
 | CPU | Intel VT-d compatible CPU. Generally, from the year 2012 and later. |
 
-## STEP 
+## Enable AppleVTD
 
 ### STEP 1: Enable VT-d in BIOS/UEFI
 1. On your target machine, boot the system into BIOS.
@@ -35,6 +35,7 @@ If you do not see AppleVTD or have a network issue, you need to [fix your DMAR T
 > From Intel 600 series motherboard, it found that there is no *Reserved Memory Region* in DMAR, only IOAPIC. 
 
 ## Fixing DMAR Table
+
 On a few systems (typically Desktops with less than 64GB and Laptops with less than 16GB of memory), when you enable VT-d which is required for some major functioning of a few particular devices such as Antelope Audio Interface and other Thunderbolt capable Devices, and a few Ethernet Cards, the system starts acting weird and all of a sudden, the network devices no longer work including Ethernet and WiFi. When checking the Devices in System Preferences>Network, the network adapters are in a loop, infinite link-up and link-down but never connect. In addition, the WiFi can be disrupted if you enable additional devices in BIOS (such as IGPU).
 
 From OpenCore Documentation (DisableioMapper section)
@@ -42,8 +43,6 @@ From OpenCore Documentation (DisableioMapper section)
 "Misconfigured IOMMU in the firmware may result in broken devices such as ethernet or Wi-Fi adapters. For instance, an ethernet adapter may cycle in link-up link-down state infinitely and a Wi-Fi adapter may fail to discover networks. Gigabyte is one of the most common OEMs with these issues."
 
 Such issues were seen on systems running Big Sur and later. To overcome this issue, a user @yosoyoco came up with a fix and the idea was to fix the DMAR Table by removing the reserved memory regions from the native OEM DMAR Table, and then further dropping the OEM DMAR Table, and using the fixed DMAR Table, with the removed reserved regions. Although, this fix is required for the systems (mostly consumer Desktops and a fewer Laptops) running Big Sur and Later, a few users have reported such issues on Catalina and prior too.
-
-## STEP
 
 ### STEP 1: Extracting Native ACPI Tables
 
