@@ -89,7 +89,7 @@ After performing all the above steps, restart your system for the applied change
 
 After restarting, the final step is to check and verify the AppleVTD function, whether it is loading under macOS or not. Follow the steps below to verify AppleVTD.
 
-### 1. Download and open [IOReg](https://github.com/utopia-team/IORegistryExplorer).
+### STEP 1: Download and open [IOReg](https://github.com/utopia-team/IORegistryExplorer).
 
 Verify the AppleVTD property. The AppleVTD property is located under the *AppleACPIPlatformExpert* node.
 ![IOReg_AppleVTD](https://user-images.githubusercontent.com/74492520/219931829-cb2a3b1c-68c9-4d0e-810f-a13ff3e85f41.png)
@@ -110,6 +110,8 @@ DMAC is present in the following SMBIOS variants:
 * MacMini: 1,1 to 8,1
 * MacPro: 1,1 to 7,1
 * Xserve: 1,3 to 3,1
+
+### STEP 1: Add SSDT-DMAC
 
 **SSDT-DMAC**:
 ```
