@@ -94,7 +94,7 @@ After restarting, the final step is to check and verify the AppleVTD function, w
 Verify the AppleVTD property. The AppleVTD property is located under the *AppleACPIPlatformExpert* node.
 ![IOReg_AppleVTD](https://user-images.githubusercontent.com/74492520/219931829-cb2a3b1c-68c9-4d0e-810f-a13ff3e85f41.png)
 **NOTE**: 
-If it still does not work, you need to add [***SSDT-DMAC***]()
+If it still does not work, you need to add [***SSDT-DMAC***](https://github.com/Fu-Yuxuan-hub/General-EFI-for-H610-B660-Z690-B760-Z790/wiki/AppleVTD#dmac-direct-memory-access-controller)
 
 ## DMAC (Direct Memory Access Controller)
 
