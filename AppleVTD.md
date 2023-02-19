@@ -20,6 +20,7 @@ From macOS Monterey, Apple's native hardware requires VT-d to provide a DMA rema
 1. Mount your ESP
 2. Open your *config.plist* from the EFI/OC directory.
 3. Disable ***DisableIoMapper*** quirk in the Kernel section.
+![DisableIoMapper](https://user-images.githubusercontent.com/74492520/219931914-fcb60875-9dcf-44d5-84bb-f164dc4c14a9.png)
 4. Remove `dart=0` from boot-args key under the 7C436110-AB2A-4BBB-A880-FE41995C9F82 UUID list in NVRAM section of your config.plist.
 5. Save your *config.plist*
 
@@ -51,7 +52,6 @@ The very first step is to extract the native ACPI Tables. You can directly use M
 4. Open the DMAR Table using File>New From ACPI option and then select the DMAR
 5. Go to File and then select Save As option.
 6. A dialogue box will appear asking for the location and the file format to save the file. Select the location of your choice and select ACPI Machine Language Binary in the File Format option.
-Screen Shot 2022-12-22 at 10.46.55 AM-min.png
 7. Click on Save.
 
 ### STEP 2: Remove Reserved Memory Regions
@@ -90,3 +90,5 @@ After restarting, the final step is to check and verify the AppleVTD function, w
 ### 1. Download and open IOReg.
 
 Verify the AppleVTD property. The AppleVTD property is located under the *AppleACPIPlatformExpert* node.
+![IOReg_AppleVTD](https://user-images.githubusercontent.com/74492520/219931829-cb2a3b1c-68c9-4d0e-810f-a13ff3e85f41.png)
+
