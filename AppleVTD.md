@@ -60,6 +60,7 @@ The very first step is to extract the native ACPI Tables. You can directly use M
 2. Extract the MaciASL and move it to the Applications folder.
 3. Open MaciASL
 4. Open the DMAR Table using File>New From ACPI option and then select the DMAR
+![ACPI_DMAR](https://user-images.githubusercontent.com/74492520/220623582-eedef6a3-3945-4fbe-9ec0-3d646ba5a8b5.png)
 5. Go to File and then select Save As option.
 6. A dialogue box will appear asking for the location and the file format to save the file. Select the location of your choice and select ACPI Machine Language Binary in the File Format option.
 7. Click on Save.
@@ -70,6 +71,7 @@ Once you have obtained the DMAR Table, the next step is to remove the Reserved M
 
 1. Open the DMAR.aml file using MaciASL. 
 2. Find the Memory Regions and delete them. 
+![Remove_Reserved_Memory_Regions](https://user-images.githubusercontent.com/74492520/220623679-36149499-44fa-4431-9231-a4efbe9845b7.png)
 3. Click on compile button and look for errors in the Compiler Summary. If there's an error, fix it and again click on Compile.
 4. Save the changes to the SSDT using File>Save option.
 
@@ -79,6 +81,7 @@ The next step is to install the fixed DMAR SSDT. Follow the steps below to insta
 
 1. Mount your ESP
 2. Copy SSDT-DMAR.aml to EFI/OC/ACPI directory. You'll also need to add the ACPI entry for the same in ACPI>Add section of your config.plist.
+![SSDT-DMAR](https://user-images.githubusercontent.com/74492520/220623754-5778fe21-22b2-4d2a-862d-db37980107ca.png)
 3. Save your config.plist
 
 ### STEP 4: Dropping the Native DMAR Table
@@ -87,6 +90,7 @@ The next step is to drop the native DMAR Table to prevent from loading and inste
 
 1. Open your config.plist using any editor from the EFI/OC directory.
 2. Add DMAR into the TableSignature key under ACPI>Delete section of your config.plist and also enable the entry.
+![Drop_DMAR](https://user-images.githubusercontent.com/74492520/220623816-f063cd72-0090-4a8e-82ce-707d34a86c74.png)
 3. Save your config.plist
 
 ### STEP 5: Restarting your System
