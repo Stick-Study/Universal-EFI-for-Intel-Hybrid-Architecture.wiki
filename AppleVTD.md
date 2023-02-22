@@ -10,6 +10,14 @@ From macOS Monterey, Apple's native hardware requires VT-d to provide a DMA rema
 | Motherboard | VT-d supported motherboard |
 | CPU | Intel VT-d compatible CPU. Generally, from the year 2012 and later. |
 
+Enabling AppleVTD requires the following (every single item below is necessary):
+1. Kernel --> Quirks --> DisableIoMapper --> disabled (affects macOS only)
+2. ACPI --> Add --> [SSDT-DMAR.aml](https://github.com/Fu-Yuxuan-hub/General-EFI-for-H610-B660-Z690-B760-Z790/wiki/AppleVTD/_edit#fixing-dmar-table) --> enabled **(IF NEEDED)** (affects all operating systems)
+3. ACPI --> Delete --> [Drop DMAR](https://github.com/Fu-Yuxuan-hub/General-EFI-for-H610-B660-Z690-B760-Z790/wiki/AppleVTD/_edit#fixing-dmar-table) --> enabled **(IF NEEDED)** (affects all operating systems)
+4. BIOS Setup --> VT-d --> Enabled
+
+**The following is the detailed operation**
+
 ## Enabling AppleVTD
 
 ### STEP 1: Enable VT-d in BIOS/UEFI
@@ -98,18 +106,20 @@ If it still does not work, you need to add [***SSDT-DMAC***](https://github.com/
 
 ## DMAC (Direct Memory Access Controller)
 
-If AppleVTD is still not present, adding a DMAC device via *SSDT-DMAC* might resolve this issue. It's supposed to be present so that macOS can access all memory regions in order for AppleVTD to work. However, AppleVTD works fine without injecting DMAC xin most cases, so it's not common.
+If AppleVTD is still not working, adding a DMAC device via *SSDT-DMAC* might resolve this issue. It's supposed to exist so that macOS can access all memory regions in order for AppleVTD to work. However, AppleVTD works fine without injecting DMAC xin most cases, so it's not common.
 
-DMAC is present in the following SMBIOS variants:
-
-* iMac: 5,1 to 20,x
-* iMacPro1,1
-* MacBook: 1,1 to 9,1
-* MacBookAir: 1,1 to 9,1
-* MacBookPro: 1,1 to 16,1
-* MacMini: 1,1 to 8,1
-* MacPro: 1,1 to 7,1
-* Xserve: 1,3 to 3,1
+<details>
+<summary>DMAC is present in the following SMBIOS variants:</summary>
+<pre><code>iMac: 5,1 to 20,x
+iMacPro1,1
+MacBook: 1,1 to 9,1
+MacBookAir: 1,1 to 9,1
+MacBookPro: 1,1 to 16,1
+MacMini: 1,1 to 8,1
+MacPro: 1,1 to 7,1
+Xserve: 1,3 to 3,1;
+</code></pre>
+</details>
 
 ### STEP 1: Add SSDT-DMAC
 
