@@ -26,4 +26,4 @@ where,
 
 ### Flashing a custom Firmware
 
-* See [[Gigabyte Z490 Vision G Intel I225-V Fix for macOS Monterey and newer](https://github.com/5T33Z0/Gigabyte-Z490-Vision-G-Hackintosh-OpenCore/blob/main/I225-V_FIX.md#option-2-flashing-a-custom-firmware)](https://github.com/5T33Z0/Gigabyte-Z490-Vision-G-Hackintosh-OpenCore/blob/main/I225-V_FIX.md#option-2-flashing-a-custom-firmware)
+* See [[Gigabyte Z490 Vision G Intel I225-V Fix for macOS Monterey and newer](https://github.com/5T33Z0/Gigabyte-Z490-Vision-G-Hackintosh-OpenCore/blob/main/I225-V_FIX.md#option-2-flashing-a-custom-firmware)
