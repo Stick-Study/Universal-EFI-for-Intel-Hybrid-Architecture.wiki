@@ -17,11 +17,11 @@ PCI\VEN_uuuu&DEV_vvvv&SUBSYS_wwwwxxxx&REV_yy\zzzzzzzzzzzz
 ```
 
 where,
-**uuuu** is the Vendor Id 
-**vvvv** is the Device Id 
-**wwww** is the Subsystem Id 
-**xxxx** is the Subsystem Vendor Id 
-**yy** is the revision
+**uuuu** is the Vendor Id <br>
+**vvvv** is the Device Id <br>
+**wwww** is the Subsystem Id <br>
+**xxxx** is the Subsystem Vendor Id <br>
+**yy** is the revision<br>
 **zzzzzzzzzzzz** is a unique hash code provided by Windows. This allows you to differentiate 2 (or more) identical boards in the same system
 
 ### Flashing a custom Firmware
