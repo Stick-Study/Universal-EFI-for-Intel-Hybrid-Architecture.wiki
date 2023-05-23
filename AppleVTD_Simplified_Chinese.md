@@ -1,7 +1,11 @@
 ## 概述
 
 从 macOS Monterey 开始，Apple 的原生硬件需要 VT-d 来提供 DMA 重映射策略。 旨在启用网络适配器和雷电控制器。
-> 例如：*Aquantia 10GbE* 和 *Intel 2.5GbE* 需要这个。
+> 例如：*Aquantia 10GbE* 和 *Intel 2.5GbE* 需要 AppleVTD 已启用他们。
+
+## 注意⚠️
+* 从Intel 600系列主板上，DMAR 表中没有 *Reserved Memory Region*，只有 *IOAPIC*。所以，您「无需」在12代及更新主板上修复 DMAR。
+* 黑苹果对于 AppleVTD 的兼容性非常差，所以您可能启用 AppleVTD 后出现各种奇怪的问题。比如：无线网卡无法使用
 
 ## 需求
 
