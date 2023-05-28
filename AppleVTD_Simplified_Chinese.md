@@ -41,9 +41,7 @@ DriverKit 的另一个目的，**为 Apple Silicon 铺路**。比如 Apollo 雷�
      * 搭载 **16G** 及以上内存时
      * 核显已启用
      * 您的 DMAR 表 中包含一个或多个 Reserved Memory Region 时。关于 DMAR 表 和 Reserved Memory Region 的有关详细，详见[修复 DMAR 表]()
-
-
-   ![DisableIoMapper](https://user-images.githubusercontent.com/74492520/219931914-fcb60875-9dcf-44d5-84bb-f164dc4c14a9.png)
+   ![Quirks](https://github.com/Fu-Yuxuan-hub/General-EFI-for-H610-B660-Z690-B760-Z790/assets/74492520/3863af7d-2ca7-4978-967b-d84687535b0e)
 4. 从 config.plist 的 boot-args 中删除 `dart=0`
 5. 保存 *config.plist*
 
@@ -89,7 +87,7 @@ DriverKit 的另一个目的，**为 Apple Silicon 铺路**。比如 Apollo 雷�
    ![SSDT-DMAR](https://user-images.githubusercontent.com/74492520/220623754-5778fe21-22b2-4d2a-862d-db37980107ca.png)
 3. 保存您的 config.plist
 
-### 第 4 步：删除原来的 DMAR 表
+### 四：删除原来的 DMAR 表
 
 下一步是删除本机 DMAR 表以防止加载，而是使用修复后 DMAR 表的版本。 
 
@@ -205,6 +203,6 @@ DefinitionBlock ("", "SSDT", 2, "OCLT", "DMAC", 0)
 
 
 
-© [杆杆只爱学习](), Released under the [MIT License]() .
+© 杆杆只爱学习, Released under the MIT License.
 
-<h5 style="text-align:right">May 27, 2023 </h5>
+<p align="right">——May 27, 2023</p>
