@@ -33,7 +33,7 @@ Low-level drivers: IOPCIFamily
 
 #### 支持的设备
 
-BCM94360, BCM94360CD, BCM943602, BCM943602CDP 等
+BCM94360CS, BCM94360CD, BCM943602CS, BCM943602CDP 等
 
 ### *IO80211Family*
 
@@ -49,9 +49,9 @@ Framework: Apple80211, CoreWifi, CoreWLAN
 
 Low-level drivers: AppleBCMWLANBusInterfacePCIe Firmware: BCMWLANFirmware4355 / 4364 / 4377 / 43
 
-#### 支持的设备 id：
+#### 支持的设备：
 
-0x4378等
+BCM4387(M1), BCM4388(M2), BCM4364(iMac19,x / Macmini8,1 / MacbookPro15,x / iMacPro1,1 / MacPro7,1), BCM4355(MacbookAir8,1)
 
 ## 网卡挂掉的原因
 
