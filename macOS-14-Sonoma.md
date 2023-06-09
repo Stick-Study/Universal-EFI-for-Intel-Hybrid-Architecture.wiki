@@ -72,3 +72,11 @@ Apple 删除了 *IO80211FamilyLegacy*，内部的 *AirPortBrcmNIC* 也被删除�
 目前只能希望 Apple 别动 *AppleBroadcomBluetoothUSBTransport*，这样老博通和Intel的蓝牙都还可以使用。然后用博通蓝牙+Intel Wi-Fi，这样 AWDL (AirDrop, Handoff, Universal Clipboard等) 就又可以使用了。
 
 如果 Apple 把蓝牙的USB交换删了，那就玩完了。因为新的一般都是走 UART 或者 PCIe了。
+
+## 第一次希望- June 6, 2023
+加载了 ***IO80211FamilyLegacy*** 和 ***IOSkywalkFamily*** 之后，网卡驱动已恢复，网络接口已生成。（所以说，上次只是因为没加载 *IOSkywalkFamily*？？？）
+
+![June_9_1](https://github.com/Fu-Yuxuan-hub/General-EFI-for-H610-B660-Z690-B760-Z790/assets/74492520/c2bcc2ac-ee9e-4532-84db-23b8c6d56c27)
+
+![June_9_2](https://github.com/Fu-Yuxuan-hub/General-EFI-for-H610-B660-Z690-B760-Z790/assets/74492520/9df604ee-9e69-454d-91bd-f7d50958e8dc)
+
