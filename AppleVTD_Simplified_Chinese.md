@@ -53,8 +53,8 @@ DriverKit 的另一个目的，**为 Apple Silicon 铺路**。比如 Apollo 雷�
 
 在修复 DMAR 表这部分中，我们需要分两种情况去讨论
 
-* 使用 Intel 12代处理器（600系列主板）及更新配置的电脑，**且未开启核显**
-* 使用 Intel 11代处理器（500系列主板）及更早配置的电脑；使用 Intel 12代处理器（600系列主板）及更新配置的电脑，**且开启核显**
+* 使用 Intel 12代处理器（600系列主板）及更新配置的电脑，**且未启用核显**
+* 使用 Intel 11代处理器（500系列主板）及更早配置的电脑，使用 Intel 12代处理器（600系列主板）及更新配置的电脑，**且启用核显**
 
 如果您是第一种，那恭喜您，您的 AppleVTD 应该已经正确启用；如果您是第二种，请继续阅读此文章以修复您的 DMAR 表。
 
@@ -72,7 +72,7 @@ DriverKit 的另一个目的，**为 Apple Silicon 铺路**。比如 Apollo 雷�
 
 1. 找到带有 Reserved Memory Region 的部分并删除它们。
 
-   **注意：**Reserved Memory Region 下方的两行空白行也需要一并删除
+   **注意**：Reserved Memory Region 下方的两行空白行也需要一并删除
 
    ![Remove_Reserved_Memory_Regions](https://user-images.githubusercontent.com/74492520/220623679-36149499-44fa-4431-9231-a4efbe9845b7.png)
 
@@ -106,7 +106,7 @@ DriverKit 的另一个目的，**为 Apple Silicon 铺路**。比如 Apollo 雷�
 
 验证 AppleVTD。 AppleVTD 位于 *AppleACPIPlatformExpert* 节点下。
 
-**注意：**如果 *AppleACPIPlatformExpert* 节点下没有 AppleVTD，您需要添加 [***SSDT-DMAC***](https://github.com/Fu-Yuxuan-hub/General-EFI-for-H610-B660-Z690-B760-Z790/wiki/AppleVTD_Simplified_Chinese#dmacdirect-memory-access-controller)
+**注意**：如果 *AppleACPIPlatformExpert* 节点下没有 AppleVTD，您需要添加 [***SSDT-DMAC***](https://github.com/Fu-Yuxuan-hub/General-EFI-for-H610-B660-Z690-B760-Z790/wiki/AppleVTD_Simplified_Chinese#dmacdirect-memory-access-controller)
 
 ![IOReg_AppleVTD](https://user-images.githubusercontent.com/74492520/219931829-cb2a3b1c-68c9-4d0e-810f-a13ff3e85f41.png)
 
