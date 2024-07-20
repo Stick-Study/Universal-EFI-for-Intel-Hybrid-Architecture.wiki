@@ -11,10 +11,11 @@ From macOS Monterey, Apple's native hardware requires VT-d to provide a DMA rema
 | CPU | Intel VT-d compatible CPU. Generally, from the year 2012 and later. |
 
 Enabling AppleVTD requires the following (every single item below is necessary):
-1. Kernel --> Quirks --> DisableIoMapper --> disabled (affects macOS only)
-2. ACPI --> Add --> [SSDT-DMAR.aml](https://github.com/Fu-Yuxuan-hub/General-EFI-for-H610-B660-Z690-B760-Z790/wiki/AppleVTD#fixing-dmar-table) --> enabled **(IF NEEDED)** (affects all operating systems)
-3. ACPI --> Delete --> [Drop DMAR](https://github.com/Fu-Yuxuan-hub/General-EFI-for-H610-B660-Z690-B760-Z790/wiki/AppleVTD#step-4-dropping-the-native-dmar-table) --> enabled **(IF NEEDED)** (affects all operating systems)
-4. BIOS Setup --> VT-d --> Enabled
+1. Kernel > Quirks > DisableIoMapper > disabled (affects macOS only)
+2. Kernel > Quirks > DisableIoMapperMapping > enabled (macOS 13.3 and later)
+3. ACPI > Add > SSDT-DMAR.aml > enabled **(IF NEEDED)** (affects all operating systems)
+4. ACPI > Delete > Drop DMAR > enabled **(IF NEEDED)** (affects all operating systems)
+5. BIOS Setup > VT-d > Enabled
 
 **The following is the detailed operation**
 
