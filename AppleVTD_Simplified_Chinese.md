@@ -17,7 +17,7 @@
 AppleVTD 即 Apple 虚拟化，主要功能由 Intel VT-d 提供。它可以为 Apple 原生硬件使用 [DriverKit](https://developer.apple.com/documentation/driverkit) 驱动提供 DMA 重映射策略。
 
 * 从 macOS Monterey 开始，雷电控制器需要启用此功能。
-* 冲 macOS Ventura 开始，网络适配器可以使用此功能。
+* 从 macOS Ventura 开始，网络适配器可以使用此功能。
 
 ### [DriverKit](https://developer.apple.com/documentation/driverkit)
 
@@ -31,7 +31,7 @@ DriverKit 的另一个目的，**为 Apple Silicon 铺路**。比如 Apollo 雷�
 
 ### 一：在 BIOS/UEFI 中启用 VT-d
 
-### 二：配置 OpenCore 中的Quirks
+### 二：配置 OpenCore 中的 Quirks
 
 1. 挂载 EFI 分区
 2. 从 EFI/OC 目录打开 *config.plist*
