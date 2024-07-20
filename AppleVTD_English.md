@@ -32,9 +32,10 @@ Enabling AppleVTD requires the following (every single item below is necessary):
 1. Mount your ESP
 2. Open your *config.plist* from the EFI/OC directory.
 3. Disable ***DisableIoMapper*** quirk in the Kernel section.
+4. Enable ***DisableIoMapperMapping*** quirk in the kernel section.
 ![DisableIoMapper](https://user-images.githubusercontent.com/74492520/219931914-fcb60875-9dcf-44d5-84bb-f164dc4c14a9.png)
-4. Remove `dart=0` from boot-args key under the 7C436110-AB2A-4BBB-A880-FE41995C9F82 UUID list in NVRAM section of your config.plist.
-5. Save your *config.plist*
+5. Remove `dart=0` from boot-args key under the 7C436110-AB2A-4BBB-A880-FE41995C9F82 UUID list in NVRAM section of your config.plist.
+6. Save your *config.plist*
 
 ### STEP 3: Restarting your System
 After performing all the above steps, restart your system for the applied changes to take effect. It is recommended to twice at least. You should have VT-d enabled now.
