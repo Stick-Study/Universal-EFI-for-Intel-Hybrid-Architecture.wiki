@@ -99,24 +99,24 @@ The next step is to delete the native DMAR table to prevent it from loading and 
 
 ### V: Restart
 
-## 验证 AppleVTD
+## Verify AppleVTD
 
-重新启动后，最后一步是检查和验证 AppleVTD 功能，是否在 macOS 下加载。
+After rebooting, the last step is to check and verify that the AppleVTD feature, is loaded under macOS.
 
-### 一：下载并打开 [IOReg](https://github.com/utopia-team/IORegistryExplorer)。
+### I：Download and open [IOReg](https://github.com/utopia-team/IORegistryExplorer)。
 
-验证 AppleVTD。 AppleVTD 位于 *AppleACPIPlatformExpert* 节点下。
+Verify the AppleVTD. The AppleVTD is located under the *AppleACPIPlatformExpert* node.
 
-**注意**：如果 *AppleACPIPlatformExpert* 节点下没有 AppleVTD，您需要添加 [***SSDT-DMAC***](https://github.com/Fu-Yuxuan-hub/General-EFI-for-H610-B660- Z690-B760-Z790/wiki/AppleVTD_Simplified_Chinese#dmacdirect-memory-access-controller)
+**Note**: If there is no AppleVTD under the *AppleACPIPlatformExpert* node, you need to add [***SSDT-DMAC***](https://github.com/Fu-Yuxuan-hub/General-EFI-for-H610-B660- Z690-B760-Z790/wiki/AppleVTD_Simplified_Chinese#dmacdirect-memory-access-controller)
 
 ![IOReg_AppleVTD](https://user-images.githubusercontent.com/74492520/219931829-cb2a3b1c-68c9-4d0e-810f-a13ff3e85f41.png)
 
 ## DMAC（Direct Memory Access Controller）
 
-如果 AppleVTD 仍然无法工作，通过 *SSDT-DMAC* 添加 DMAC 设备可能会解决此问题，macOS 可以通过它以访问所有内存区域，这可以使 AppleVTD 工作。然而，AppleVTD 在大多数情况下无需注入 DMAC 即可正常工作，因此它并不常见。
+If AppleVTD still doesn't work, adding a DMAC device via *SSDT-DMAC*, which macOS can pass through in order to access all areas of memory, may solve the problem and make AppleVTD work. However, AppleVTD works without DMAC injection in most cases, so it is not common.
 
    <details>
-   <summary>DMAC 适用于以下SMBIOS:</summary>
+   <summary>DMAC applies to the following SMBIOS:</summary>
    <pre><code>iMac: 5,1 to 20,x
    iMacPro1,1
    MacBook: 1,1 to 9,1
@@ -128,7 +128,7 @@ The next step is to delete the native DMAR table to prevent it from loading and 
    </code></pre>
    </details>
 
-### 一：添加 SSDT-DMAC
+### I：Add SSDT-DMAC
 
    **SSDT-DMAC**：
 
