@@ -71,12 +71,9 @@ DriverKit 的另一个目的，**为 Apple Silicon 铺路**。比如 Apollo 雷�
 获得 DMAR 表后，下一步是删除 Reserved Memory Regions。
 
 1. 找到带有 Reserved Memory Region 的部分并删除它们。
-
    **注意**：Reserved Memory Region 下方的两行空白行也需要一并删除
-
    ![Remove_Reserved_Memory_Regions](https://user-images.githubusercontent.com/74492520/220623679-36149499-44fa-4431-9231-a4efbe9845b7.png)
-
-   2.点击左上角 文件 - 另存为 在文件格式选项中选择 ACPI Machine Language Binary，并将其重命名为 ***SSDT-DMAR***
+2.点击左上角 文件 - 另存为 在文件格式选项中选择 ACPI Machine Language Binary，并将其重命名为 ***SSDT-DMAR***
 
 ### 三：启用 SSDT
 
